@@ -405,7 +405,7 @@ class HeatPumpEnergyCard extends HTMLElement {
           <div class="valve" data-valve style="left:66%;top:50%"><ha-icon icon="mdi:arrow-up-bold"></ha-icon></div>
           <div class="tag" data-f="tag.out" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(-15px * var(--k));color:${COLORS.supply}"></div>
           <div class="tag" data-f="tag.in" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(15px * var(--k));color:${COLORS.return}"></div>
-          <div class="tag side" data-f="tag.flow" style="left:calc(66% + 18px * var(--k));top:50%;color:${COLORS.return}"></div>
+          <div class="tag side" data-f="tag.flow" style="left:calc(66% + 18px * var(--k));top:50%;color:var(--primary-text-color)"></div>
           <div class="cap" data-f="elec.cap" style="left:13%;top:78%"></div>
           <div class="cap" data-f="air.cap" style="left:13%;top:22%"></div>
           <div class="cap" data-f="buffer.cap" style="left:87%;top:22%"></div>
