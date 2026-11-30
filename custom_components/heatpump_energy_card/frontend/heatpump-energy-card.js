@@ -195,7 +195,6 @@ const TILES = [
       ["flow", (c) => c.fmt("flow_rate", 1, " L/min")],
       ["flow_ok", (c) => c.onoff("flow_ok", "yes_ok", "fault", true)],
       ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat")],
-      ["ambient", (c) => c.fmt("ambient_temp", 1, " °C")],
     ],
   },
   {
@@ -207,10 +206,11 @@ const TILES = [
       ["suction", (c) => c.fmt("suction_temp", 0, " °C")],
       ["coil", (c) => c.fmt("coil_temp", 0, " °C")],
       ["plate", (c) => c.fmt("plate_temp", 0, " °C")],
+      ["ambient", (c) => c.fmt("ambient_temp", 1, " °C")],
     ],
   },
   {
-    title: "t_tanks", icon: "mdi:water-boiler", color: COLORS.supply,
+    title: "t_tanks", icon: "mdi:water-boiler", color: COLORS.heat, // same orange as the tank rings
     rows: [
       [(c) => c.tankName("buffer"), (c) => c.tankRow("buffer")],
       ["target_heat", (c) => c.fmt("heating_target", 0, " °C")],
