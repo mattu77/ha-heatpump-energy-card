@@ -118,9 +118,12 @@ const STYLE = `
   .node .s { font-size: 0.72em; color: var(--secondary-text-color); white-space: nowrap; max-width: 92%;
              overflow: hidden; text-overflow: ellipsis; }
   .node.hp { border-radius: calc(18px * var(--k)); --c: var(--primary-text-color);
-             width: calc(112px * var(--k)); height: calc(96px * var(--k)); }
+             width: calc(116px * var(--k)); height: calc(104px * var(--k)); }
   /* the heat pump's fan turns while the unit runs */
   .node.hp ha-icon { --mdc-icon-size: calc(28px * var(--k)); }
+  .fanring { width: calc(40px * var(--k)); height: calc(40px * var(--k)); box-sizing: border-box; flex: none;
+             border: calc(2px * var(--k)) solid var(--c); border-radius: 50%; margin-bottom: calc(2px * var(--k));
+             display: flex; align-items: center; justify-content: center; }
   .node.hp ha-icon.spin { animation: fan-spin var(--spin, 1.5s) linear infinite; }
   @keyframes fan-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .node.hp ha-icon.spin { animation: none; } }
@@ -430,6 +433,11 @@ class HeatPumpEnergyCard extends HTMLElement {
       const [line, name] = e.dataset.mix.split(":");
       (this._el.mix[line] = this._el.mix[line] || {})[name] = e;
     }
+    // the fan sits in a round housing
+    const ring = document.createElement("div");
+    ring.className = "fanring";
+    this._el.fan.replaceWith(ring);
+    ring.appendChild(this._el.fan);
     this._mixSig = {};
     this._built = true;
   }
