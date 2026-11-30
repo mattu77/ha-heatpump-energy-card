@@ -38,6 +38,7 @@ title: Heat pump            # optional
 scale: 1.1                  # optional, size of text and graphics
 details: true               # optional, false shows only the diagram
 min_width: 520              # optional, pixels; narrower than this the card scrolls sideways
+max_width: 800              # optional, pixels or e.g. "60%"; the card stops growing and is centred
 language: en                # optional: en or pl; default is Home Assistant's language
 buffer:
   name: Buffer              # optional
