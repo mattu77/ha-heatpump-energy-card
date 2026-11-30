@@ -166,8 +166,8 @@ const STYLE = `
 // and a tile with no visible rows is hidden.
 const TILES = [
   {
-    // heat pump figures and status in one tile, in the heat pump's colour from the diagram
-    title: "t_state", icon: "mdi:heat-pump", color: COLORS.neutral,
+    // heat pump figures, status and curves in one tile, in the heat pump's colour from the diagram
+    title: "t_state", icon: "mdi:list-status", color: COLORS.neutral,
     rows: [
       ["el_power", (c) => c.pfmt("power")],
       ["th_power", (c) => c.pfmt("thermal_power")],
@@ -182,6 +182,8 @@ const TILES = [
       ["eev", (c) => (c.num("eev") === null ? null : `${fix(c.num("eev"), 0)} ${c.t("steps")}`)],
       ["func", (c) => c.text("function")],
       ["mode", (c) => c.text("mode")],
+      ["curve_heat", (c) => c.text("heating_curve")],
+      ["curve_dhw", (c) => c.text("dhw_curve")],
     ],
   },
   {
@@ -214,13 +216,6 @@ const TILES = [
       ["target_heat", (c) => c.fmt("heating_target", 0, " °C")],
       [(c) => c.tankName("dhw"), (c) => c.tankRow("dhw")],
       ["target_dhw", (c) => c.fmt("dhw_target", 0, " °C")],
-    ],
-  },
-  {
-    title: "t_curves", icon: "mdi:chart-bell-curve-cumulative", color: "var(--secondary-text-color)",
-    rows: [
-      ["curve_heat", (c) => c.text("heating_curve")],
-      ["curve_dhw", (c) => c.text("dhw_curve")],
     ],
   },
 ];
