@@ -95,7 +95,8 @@ Every key under `entities` is optional:
     one dot in four is yellow.
   * The 3-way valve decides which tank the heat flows to; the other branch is
     drawn as a thin idle line.
-  * Supply and return temperatures are shown on the pipe.
+  * Supply and return temperatures are shown on the pipe, and the water flow
+    next to the 3-way valve.
   * Each tank's ring fills with its temperature between `min_temp` and its
     target, and shows the temperature and the percentage.
 * **Header** – state (off, standby, heating, hot water, defrosting), the

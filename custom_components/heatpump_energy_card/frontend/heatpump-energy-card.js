@@ -133,9 +133,10 @@ const STYLE = `
                background: linear-gradient(var(--card-background-color, var(--ha-card-background, #fff)), var(--card-background-color, var(--ha-card-background, #fff))) padding-box,
                            var(--ring, linear-gradient(var(--divider-color), var(--divider-color))) border-box; }
   .valve { position: absolute; transform: translate(-50%, -50%); width: calc(26px * var(--k)); height: calc(26px * var(--k));
-           border-radius: 50%; box-sizing: border-box; border: calc(2px * var(--k)) solid var(--secondary-text-color);
+           border-radius: 50%; box-sizing: border-box; border: calc(2px * var(--k)) solid ${COLORS.return};
            background: var(--card-background-color, var(--ha-card-background, #fff));
-           display: flex; align-items: center; justify-content: center; color: var(--secondary-text-color); }
+           display: flex; align-items: center; justify-content: center; color: ${COLORS.return}; } /* water-circuit colour */
+  .tag.side { transform: translate(0, -50%); }
   .valve ha-icon { --mdc-icon-size: calc(16px * var(--k)); transition: transform 0.4s; }
   .cap { position: absolute; transform: translate(-50%, 0); margin-top: calc(50px * var(--k)); font-size: 0.8em;
          color: var(--secondary-text-color); white-space: nowrap; }
@@ -404,6 +405,7 @@ class HeatPumpEnergyCard extends HTMLElement {
           <div class="valve" data-valve style="left:66%;top:50%"><ha-icon icon="mdi:arrow-up-bold"></ha-icon></div>
           <div class="tag" data-f="tag.out" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(-15px * var(--k));color:${COLORS.supply}"></div>
           <div class="tag" data-f="tag.in" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(15px * var(--k));color:${COLORS.return}"></div>
+          <div class="tag side" data-f="tag.flow" style="left:calc(66% + 18px * var(--k));top:50%;color:${COLORS.return}"></div>
           <div class="cap" data-f="elec.cap" style="left:13%;top:78%"></div>
           <div class="cap" data-f="air.cap" style="left:13%;top:22%"></div>
           <div class="cap" data-f="buffer.cap" style="left:87%;top:22%"></div>
@@ -602,8 +604,11 @@ class HeatPumpEnergyCard extends HTMLElement {
     const turn = `rotate(${toDhw ? 180 : 0}deg)`;
     if (arrow.style.transform !== turn) arrow.style.transform = turn;
     el.valve.title = `${this.t("valve")}: ${this.t(toDhw ? "valve_dhw" : "valve_heat")}`;
-    el.valve.style.color = running ? COLORS.heat : "";
-    el.valve.style.borderColor = running ? COLORS.heat : "";
+    // water flow, next to the valve
+    const flow = this.num("flow_rate");
+    el.f["tag.flow"].hidden = flow === null;
+    this._set(el.f["tag.flow"], flow === null ? "" : `${fix(flow, flow < 10 ? 1 : 0)} L/min`);
+    el.f["tag.flow"].title = this.t("flow");
 
     // flows
     this._line("elec", elW, elW !== null && elW >= IDLE_W);
