@@ -165,7 +165,7 @@ const STYLE = `
 // and a tile with no visible rows is hidden.
 const TILES = [
   {
-    title: "t_pump", icon: "mdi:heat-pump", color: COLORS.heat,
+    title: "t_pump", icon: "mdi:heat-pump", color: COLORS.neutral, // same colour as the heat pump in the diagram
     rows: [
       ["el_power", (c) => c.pfmt("power")],
       ["th_power", (c) => c.pfmt("thermal_power")],
@@ -187,7 +187,7 @@ const TILES = [
     ],
   },
   {
-    title: "t_state", icon: "mdi:list-status", color: COLORS.neutral,
+    title: "t_state", icon: "mdi:list-status", color: "var(--secondary-text-color)",
     rows: [
       ["power_sw", (c) => c.onoff("power_switch", "on", "is_off")],
       ["compressor", (c) => join([c.onoff("compressor_running", "running", "stopped"), c.fmt("compressor_frequency", 0, " Hz")])],
