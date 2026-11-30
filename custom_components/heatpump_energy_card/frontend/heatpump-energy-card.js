@@ -659,13 +659,27 @@ class HeatPumpEnergyCard extends HTMLElement {
   }
 }
 
+// Light version: the flow diagram only, without the detail tiles.
+class HeatPumpEnergyCardLight extends HeatPumpEnergyCard {
+  setConfig(config) {
+    super.setConfig({ ...(config || {}), details: false });
+  }
+}
+
 if (!customElements.get("heatpump-energy-card")) {
   customElements.define("heatpump-energy-card", HeatPumpEnergyCard);
+  customElements.define("heatpump-energy-card-light", HeatPumpEnergyCardLight);
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "heatpump-energy-card",
     name: "Heat pump energy",
     description: "Energy flow of a heat pump: electricity and ambient heat in, heat out to buffer and hot-water tanks.",
+    preview: false,
+  });
+  window.customCards.push({
+    type: "heatpump-energy-card-light",
+    name: "Heat pump energy (light)",
+    description: "Heat pump flow diagram only, without the detail tiles.",
     preview: false,
   });
 }

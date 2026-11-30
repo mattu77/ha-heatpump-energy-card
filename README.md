@@ -59,6 +59,10 @@ entities:
   dhw_target: number.heat_pump_hot_water_setpoint
 ```
 
+**Light version:** `type: custom:heatpump-energy-card-light` shows only the
+flow diagram, without the detail tiles. It takes the same configuration;
+`details: false` on the normal card does the same.
+
 Every key under `entities` is optional:
 
 | Key | What it is |
