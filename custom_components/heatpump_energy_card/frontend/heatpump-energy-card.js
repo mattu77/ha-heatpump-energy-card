@@ -187,17 +187,6 @@ const TILES = [
     ],
   },
   {
-    title: "t_water", icon: "mdi:water-thermometer", color: COLORS.return,
-    rows: [
-      ["outlet", (c) => c.fmt("outlet_temp", 1, " °C")],
-      ["inlet", (c) => c.fmt("inlet_temp", 1, " °C")],
-      ["delta", (c) => (c.num("outlet_temp") === null || c.num("inlet_temp") === null ? null : `${fix(c.num("outlet_temp") - c.num("inlet_temp"), 1)} K`)],
-      ["flow", (c) => c.fmt("flow_rate", 1, " L/min")],
-      ["flow_ok", (c) => c.onoff("flow_ok", "yes_ok", "fault", true)],
-      ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat")],
-    ],
-  },
-  {
     title: "t_refr", icon: "mdi:snowflake-thermometer", color: COLORS.air,
     rows: [
       ["discharge", (c) => c.fmt("discharge_temp", 0, " °C")],
@@ -207,6 +196,17 @@ const TILES = [
       ["coil", (c) => c.fmt("coil_temp", 0, " °C")],
       ["plate", (c) => c.fmt("plate_temp", 0, " °C")],
       ["ambient", (c) => c.fmt("ambient_temp", 1, " °C")],
+    ],
+  },
+  {
+    title: "t_water", icon: "mdi:water-thermometer", color: COLORS.return,
+    rows: [
+      ["outlet", (c) => c.fmt("outlet_temp", 1, " °C")],
+      ["inlet", (c) => c.fmt("inlet_temp", 1, " °C")],
+      ["delta", (c) => (c.num("outlet_temp") === null || c.num("inlet_temp") === null ? null : `${fix(c.num("outlet_temp") - c.num("inlet_temp"), 1)} K`)],
+      ["flow", (c) => c.fmt("flow_rate", 1, " L/min")],
+      ["flow_ok", (c) => c.onoff("flow_ok", "yes_ok", "fault", true)],
+      ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat")],
     ],
   },
   {

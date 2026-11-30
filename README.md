@@ -102,7 +102,7 @@ Every key under `entities` is optional:
   function text and a badge that turns red when the compressor runs without
   water flow.
 * **Detail tiles** – status (heat pump figures, state and heating curves),
-  water circuit, refrigerant circuit and tanks. Rows and tiles without data are hidden.
+  refrigerant circuit, water circuit and tanks. Rows and tiles without data are hidden.
 
 ![Wide layout, dark theme, heating hot water](docs/card-wide-dark.png)
 
