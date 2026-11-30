@@ -153,8 +153,9 @@ const STYLE = `
   .tile h4 ha-icon { --mdc-icon-size: calc(18px * var(--k)); color: var(--c); }
   .row { display: flex; justify-content: space-between; gap: calc(10px * var(--k)); font-size: 0.88em; padding: 1px 0; }
   .row[hidden] { display: none; }
-  .row .k { color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .row .val { font-weight: 500; text-align: right; white-space: nowrap; flex: 0 1 auto; max-width: 70%;
+  /* labels are never cut; a value that is too long is shortened (full text in its tooltip) */
+  .row .k { color: var(--secondary-text-color); white-space: nowrap; flex: none; }
+  .row .val { font-weight: 500; text-align: right; white-space: nowrap; flex: 1 1 auto; min-width: 0;
               overflow: hidden; text-overflow: ellipsis; }
   .row .bad { color: ${COLORS.bad}; }
   .missing { padding: calc(8px * var(--k)); color: var(--secondary-text-color); }
@@ -165,7 +166,8 @@ const STYLE = `
 // and a tile with no visible rows is hidden.
 const TILES = [
   {
-    title: "t_pump", icon: "mdi:heat-pump", color: COLORS.neutral, // same colour as the heat pump in the diagram
+    // heat pump figures and status in one tile, in the heat pump's colour from the diagram
+    title: "t_state", icon: "mdi:heat-pump", color: COLORS.neutral,
     rows: [
       ["el_power", (c) => c.pfmt("power")],
       ["th_power", (c) => c.pfmt("thermal_power")],
@@ -173,6 +175,14 @@ const TILES = [
       ["cop", (c) => c.fmt("cop", 2)],
       ["energy", (c) => c.fmt("energy", 0, " kWh")],
       ["th_energy", (c) => c.fmt("thermal_energy", 0, " kWh")],
+      ["power_sw", (c) => c.onoff("power_switch", "on", "is_off")],
+      ["compressor", (c) => join([c.onoff("compressor_running", "running", "stopped"), c.fmt("compressor_frequency", 0, " Hz")])],
+      ["fan", (c) => c.fmt("fan_frequency", 0, " Hz")],
+      ["defrost_row", (c) => c.onoff("defrost", "on", "is_off")],
+      ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat")],
+      ["eev", (c) => (c.num("eev") === null ? null : `${fix(c.num("eev"), 0)} ${c.t("steps")}`)],
+      ["func", (c) => c.text("function")],
+      ["mode", (c) => c.text("mode")],
     ],
   },
   {
@@ -184,19 +194,6 @@ const TILES = [
       ["flow", (c) => c.fmt("flow_rate", 1, " L/min")],
       ["flow_ok", (c) => c.onoff("flow_ok", "yes_ok", "fault", true)],
       ["ambient", (c) => c.fmt("ambient_temp", 1, " °C")],
-    ],
-  },
-  {
-    title: "t_state", icon: "mdi:list-status", color: "var(--secondary-text-color)",
-    rows: [
-      ["power_sw", (c) => c.onoff("power_switch", "on", "is_off")],
-      ["compressor", (c) => join([c.onoff("compressor_running", "running", "stopped"), c.fmt("compressor_frequency", 0, " Hz")])],
-      ["fan", (c) => c.fmt("fan_frequency", 0, " Hz")],
-      ["defrost_row", (c) => c.onoff("defrost", "on", "is_off")],
-      ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat")],
-      ["eev", (c) => (c.num("eev") === null ? null : `${fix(c.num("eev"), 0)} ${c.t("steps")}`)],
-      ["func", (c) => c.text("function")],
-      ["mode", (c) => c.text("mode")],
     ],
   },
   {

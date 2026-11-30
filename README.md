@@ -101,8 +101,8 @@ Every key under `entities` is optional:
 * **Header** – state (off, standby, heating, hot water, defrosting), the
   function text and a badge that turns red when the compressor runs without
   water flow.
-* **Detail tiles** – heat pump, water circuit, status, refrigerant circuit,
-  tanks and heating curves. Rows and tiles without data are hidden.
+* **Detail tiles** – status (heat pump figures and state), water circuit,
+  refrigerant circuit, tanks and heating curves. Rows and tiles without data are hidden.
 
 ![Wide layout, dark theme, heating hot water](docs/card-wide-dark.png)
 
