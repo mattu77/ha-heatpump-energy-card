@@ -371,8 +371,8 @@ class HeatPumpEnergyCard extends HTMLElement {
         .map(([name, color]) => `<path class="line mix off" data-mix="${line}:${name}" d="${d}" stroke="${color}"></path>`)
         .join("");
     const PATHS = {
-      elec: "M13 22 L36 22 L36 50",
-      air: "M13 78 L36 78 L36 50",
+      elec: "M13 78 L36 78 L36 50",
+      air: "M13 22 L36 22 L36 50",
       supply: "M36 50 L66 50",
       buffer: "M66 50 L66 22 L87 22",
       dhw: "M66 50 L66 78 L87 78",
@@ -396,16 +396,16 @@ class HeatPumpEnergyCard extends HTMLElement {
             <path class="line idle" data-line="air" d="${PATHS.air}" stroke="${COLORS.air}"></path>
             ${["supply", "buffer", "dhw"].map((l) => `<path class="line idle" data-line="${l}" d="${PATHS[l]}" stroke="${COLORS.heat}"></path>${mixPaths(l, PATHS[l])}`).join("")}
           </svg>
-          ${node("elec", "", 13, 22, "mdi:lightning-bolt", COLORS.elec)}
-          ${node("air", "", 13, 78, "mdi:weather-windy", COLORS.air)}
+          ${node("elec", "", 13, 78, "mdi:lightning-bolt", COLORS.elec)}
+          ${node("air", "", 13, 22, "mdi:weather-windy", COLORS.air)}
           ${node("hp", "", 36, 50, "mdi:fan", "var(--primary-text-color)")}
           ${node("buffer", "tank", 87, 22, "mdi:storage-tank", COLORS.heat)}
           ${node("dhw", "tank", 87, 78, "mdi:water-boiler", COLORS.heat)}
           <div class="valve" data-valve style="left:66%;top:50%"><ha-icon icon="mdi:arrow-up-bold"></ha-icon></div>
           <div class="tag" data-f="tag.out" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(-15px * var(--k));color:${COLORS.supply}"></div>
           <div class="tag" data-f="tag.in" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(15px * var(--k));color:${COLORS.return}"></div>
-          <div class="cap" data-f="elec.cap" style="left:13%;top:22%"></div>
-          <div class="cap" data-f="air.cap" style="left:13%;top:78%"></div>
+          <div class="cap" data-f="elec.cap" style="left:13%;top:78%"></div>
+          <div class="cap" data-f="air.cap" style="left:13%;top:22%"></div>
           <div class="cap" data-f="buffer.cap" style="left:87%;top:22%"></div>
           <div class="cap" data-f="dhw.cap" style="left:87%;top:78%"></div>
         </div>

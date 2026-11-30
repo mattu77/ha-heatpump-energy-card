@@ -83,7 +83,7 @@ Every key under `entities` is optional:
 
 ## What it shows
 
-* **Flow diagram** – electricity and air on the left, the heat pump in the
+* **Flow diagram** – air (top) and electricity (bottom) on the left, the heat pump in the
   middle, the buffer and hot-water tanks on the right. Moving dots show where
   energy is going; they move faster with more power.
   * The fan in the heat pump symbol spins while the fan runs (or the
