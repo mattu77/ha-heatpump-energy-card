@@ -85,6 +85,9 @@ const join = (parts) => {
 const STYLE = `
   :host { display: block; }
   ha-card { font-size: calc(100% * var(--k)); padding: calc(16px * var(--k)); }
+  /* optional minimum width: below it the card scrolls sideways instead of squeezing its contents */
+  :host([data-minw]) ha-card { overflow-x: auto; }
+  .inner { min-width: var(--minw, 0); }
   .head { display: flex; align-items: center; gap: calc(8px * var(--k)); flex-wrap: wrap; margin-bottom: calc(8px * var(--k)); }
   .title { font-size: 1.25em; font-weight: 500; flex: 1 1 auto; min-width: 0; }
   .chip { display: inline-flex; align-items: center; gap: calc(4px * var(--k)); padding: 2px calc(10px * var(--k));
@@ -221,6 +224,19 @@ const TILES = [
     ],
   },
 ];
+
+
+// `min_width` card option: a number of pixels or any CSS length. Sets --minw on the card element.
+function applyMinWidth(card, value) {
+  const v = value === undefined || value === null || value === "" ? "" : /^[0-9.]+$/.test(String(value)) ? `${value}px` : String(value);
+  if (v) {
+    card.style.setProperty("--minw", v);
+    card.setAttribute("data-minw", "");
+  } else {
+    card.style.removeProperty("--minw");
+    card.removeAttribute("data-minw");
+  }
+}
 
 class HeatPumpEnergyCard extends HTMLElement {
   static getStubConfig() {
@@ -385,7 +401,7 @@ class HeatPumpEnergyCard extends HTMLElement {
         .join("")}</div>`
     ).join("")}</div>`;
     this.shadowRoot.innerHTML = `<style>${STYLE}</style>
-      <ha-card>
+      <ha-card><div class="inner">
         <div class="head">
           <div class="title">${esc(cfg.title || this.t("title"))}</div>
           <span class="chip" data-chip="state"><ha-icon icon="mdi:heat-pump"></ha-icon><span></span></span>
@@ -414,7 +430,7 @@ class HeatPumpEnergyCard extends HTMLElement {
         </div>
         ${tiles}
         <div class="missing" data-missing hidden></div>
-      </ha-card>`;
+      </div></ha-card>`;
     const root = this.shadowRoot;
     const map = (sel, key) => Object.fromEntries([...root.querySelectorAll(sel)].map((e) => [e.dataset[key], e]));
     this._el = {
@@ -552,6 +568,7 @@ class HeatPumpEnergyCard extends HTMLElement {
     if (!this._built) this._build();
     this._k = clamp(Number(cfg.scale || 1.1) || 1.1, 0.5, 3);
     this.style.setProperty("--k", String(this._k));
+    applyMinWidth(this, cfg.min_width);
     const el = this._el;
 
     const none = !this._used.size;
