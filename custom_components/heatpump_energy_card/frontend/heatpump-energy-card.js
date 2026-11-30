@@ -119,6 +119,11 @@ const STYLE = `
              overflow: hidden; text-overflow: ellipsis; }
   .node.hp { border-radius: calc(18px * var(--k)); --c: var(--primary-text-color);
              width: calc(112px * var(--k)); height: calc(96px * var(--k)); }
+  /* the heat pump's fan turns while the unit runs */
+  .node.hp ha-icon { --mdc-icon-size: calc(28px * var(--k)); }
+  .node.hp ha-icon.spin { animation: fan-spin var(--spin, 1.5s) linear infinite; }
+  @keyframes fan-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .node.hp ha-icon.spin { animation: none; } }
   .node.off { opacity: 0.55; }
   /* tanks: the ring fills with the tank's temperature between its minimum and its target */
   .node.tank { border-width: calc(5px * var(--k)); border-color: transparent;
@@ -398,7 +403,7 @@ class HeatPumpEnergyCard extends HTMLElement {
           </svg>
           ${node("elec", "", 13, 22, "mdi:lightning-bolt", COLORS.elec)}
           ${node("air", "", 13, 78, "mdi:weather-windy", COLORS.air)}
-          ${node("hp", "", 36, 50, "mdi:heat-pump", "var(--primary-text-color)")}
+          ${node("hp", "", 36, 50, "mdi:fan", "var(--primary-text-color)")}
           ${node("buffer", "tank", 87, 22, "mdi:storage-tank", COLORS.heat)}
           ${node("dhw", "tank", 87, 78, "mdi:water-boiler", COLORS.heat)}
           <div class="valve" data-valve style="left:66%;top:50%"><ha-icon icon="mdi:arrow-up-bold"></ha-icon></div>
@@ -419,6 +424,7 @@ class HeatPumpEnergyCard extends HTMLElement {
       chip: map("[data-chip]", "chip"), row: map("[data-row]", "row"), tile: map("[data-tile]", "tile"),
       missing: root.querySelector("[data-missing]"), flow: root.querySelector(".flow"),
       valve: root.querySelector("[data-valve]"), mix: {},
+      fan: root.querySelector('[data-node="hp"] ha-icon'),
     };
     for (const e of root.querySelectorAll("[data-mix]")) {
       const [line, name] = e.dataset.mix.split(":");
@@ -570,6 +576,14 @@ class HeatPumpEnergyCard extends HTMLElement {
     el.node.elec.classList.toggle("off", elW === null || elW < IDLE_W);
     el.node.air.classList.toggle("off", airW === null || airW < IDLE_W);
     el.node.hp.classList.toggle("off", status === "off");
+    // fan: spins while the fan (or, without a fan entity, the compressor) runs; faster at higher speed
+    const fanHz = this.num("fan_frequency");
+    const spinning = status !== "off" && (fanHz !== null ? fanHz > 0 : this.running());
+    el.fan.classList.toggle("spin", spinning);
+    if (spinning) {
+      const spin = (fanHz ? clamp(60 / fanHz, 0.5, 4) : 1.5).toFixed(1) + "s"; // 50 Hz -> 1.2 s per turn
+      if (el.fan.style.getPropertyValue("--spin") !== spin) el.fan.style.setProperty("--spin", spin);
+    }
     this._tank("buffer", "buffer_temp");
     this._tank("dhw", "dhw_temp");
 

@@ -86,6 +86,8 @@ Every key under `entities` is optional:
 * **Flow diagram** – electricity and air on the left, the heat pump in the
   middle, the buffer and hot-water tanks on the right. Moving dots show where
   energy is going; they move faster with more power.
+  * The fan in the heat pump symbol spins while the fan runs (or the
+    compressor, if no fan entity is set), faster at higher fan speed.
   * The heat taken from the air is calculated as heat output minus
     electricity.
   * The dots leaving the heat pump are coloured by where the heat comes from:
