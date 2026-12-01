@@ -99,7 +99,7 @@ const STYLE = `
   .chip.alarm { color: #fff; font-weight: 500; background: ${COLORS.bad}; }
   .chip[hidden] { display: none; }
 
-  .flow { position: relative; height: calc(330px * var(--k)); max-width: calc(680px * var(--k));
+  .flow { position: relative; height: calc(390px * var(--k)); max-width: calc(680px * var(--k));
           margin: 0 auto calc(24px * var(--k)); }
   .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .line { fill: none; stroke-width: calc(4px * var(--k)); stroke-linecap: round; stroke-linejoin: round;
@@ -393,11 +393,11 @@ class HeatPumpEnergyCard extends HTMLElement {
         .map(([name, color]) => `<path class="line mix off" data-mix="${line}:${name}" d="${d}" stroke="${color}"></path>`)
         .join("");
     const PATHS = {
-      elec: "M13 78 L36 78 L36 50",
-      air: "M13 22 L36 22 L36 50",
+      elec: "M13 86 L36 86 L36 50",
+      air: "M13 14 L36 14 L36 50",
       supply: "M36 50 L66 50",
-      buffer: "M66 50 L66 22 L87 22",
-      dhw: "M66 50 L66 78 L87 78",
+      buffer: "M66 50 L66 14 L87 14",
+      dhw: "M66 50 L66 86 L87 86",
     };
     const tiles = cfg.details === false ? "" : `<div class="tiles">${TILES.map(
       (t, ti) => `<div class="tile" data-tile="${ti}" style="--c:${t.color}"><h4><ha-icon icon="${t.icon}"></ha-icon>${esc(this.t(t.title))}</h4>${t.rows
@@ -418,19 +418,19 @@ class HeatPumpEnergyCard extends HTMLElement {
             <path class="line idle" data-line="air" d="${PATHS.air}" stroke="${COLORS.air}"></path>
             ${["supply", "buffer", "dhw"].map((l) => `<path class="line idle" data-line="${l}" d="${PATHS[l]}" stroke="${COLORS.heat}"></path>${mixPaths(l, PATHS[l])}`).join("")}
           </svg>
-          ${node("elec", "", 13, 78, "mdi:lightning-bolt", COLORS.elec)}
-          ${node("air", "", 13, 22, "mdi:weather-windy", COLORS.air)}
+          ${node("elec", "", 13, 86, "mdi:lightning-bolt", COLORS.elec)}
+          ${node("air", "", 13, 14, "mdi:weather-windy", COLORS.air)}
           ${node("hp", "", 36, 50, "mdi:fan", "var(--primary-text-color)")}
-          ${node("buffer", "tank", 87, 22, "mdi:storage-tank", COLORS.heat)}
-          ${node("dhw", "tank", 87, 78, "mdi:water-boiler", COLORS.heat)}
+          ${node("buffer", "tank", 87, 14, "mdi:storage-tank", COLORS.heat)}
+          ${node("dhw", "tank", 87, 86, "mdi:water-boiler", COLORS.heat)}
           <div class="valve" data-valve style="left:66%;top:50%"><ha-icon icon="mdi:arrow-up-bold"></ha-icon></div>
           <div class="tag" data-f="tag.out" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(-15px * var(--k));color:${COLORS.supply}"></div>
           <div class="tag" data-f="tag.in" style="left:calc(51% + 28px * var(--k));top:50%;margin-top:calc(15px * var(--k));color:${COLORS.returnTemp}"></div>
           <div class="tag side" data-f="tag.flow" style="left:calc(66% + 18px * var(--k));top:50%;color:var(--primary-text-color)"></div>
-          <div class="cap" data-f="elec.cap" style="left:13%;top:78%"></div>
-          <div class="cap" data-f="air.cap" style="left:13%;top:22%"></div>
-          <div class="cap" data-f="buffer.cap" style="left:87%;top:22%"></div>
-          <div class="cap" data-f="dhw.cap" style="left:87%;top:78%"></div>
+          <div class="cap" data-f="elec.cap" style="left:13%;top:86%"></div>
+          <div class="cap" data-f="air.cap" style="left:13%;top:14%"></div>
+          <div class="cap" data-f="buffer.cap" style="left:87%;top:14%"></div>
+          <div class="cap" data-f="dhw.cap" style="left:87%;top:86%"></div>
         </div>
         ${tiles}
         <div class="missing" data-missing hidden></div>
