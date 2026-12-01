@@ -124,7 +124,7 @@ const STYLE = `
   .node .s { font-size: 0.72em; color: var(--secondary-text-color); white-space: nowrap; max-width: 92%;
              overflow: hidden; text-overflow: ellipsis; }
   .node.hp { border-radius: calc(18px * var(--k)); --c: var(--primary-text-color);
-             width: calc(120px * var(--k)); height: calc(128px * var(--k)); }
+             width: calc(102px * var(--k)); height: calc(128px * var(--k)); }
   /* the heat pump's fan turns while the unit runs */
   .node.hp ha-icon { --mdc-icon-size: calc(42px * var(--k)); }
   .fanring { width: calc(60px * var(--k)); height: calc(60px * var(--k)); box-sizing: border-box; flex: none;
