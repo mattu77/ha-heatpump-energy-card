@@ -11,8 +11,8 @@ integration: you tell it which of your entities is what. Anything you leave
 out is simply not shown.
 
 This repository is a small Home Assistant integration whose only job is to
-serve the card and load it in the frontend, so no dashboard resource has to be
-added by hand.
+serve the card and register it as a dashboard resource itself, so nothing has
+to be added by hand.
 
 ## Install
 
