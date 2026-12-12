@@ -110,6 +110,10 @@ Every key under `entities` is optional:
   water flow.
 * **Detail tiles** – status (heat pump figures, state and heating curves),
   refrigerant circuit, water circuit and tanks. Rows and tiles without data are hidden.
+* **History** – clicking a node, tank, the 3-way valve, a temperature or flow
+  tag on the pipe, or a detail row opens the more-info dialog of its entity,
+  with its history. Computed figures (heat from the air, the supply/return
+  difference) have no entity; the air node opens the outdoor temperature.
 
 ![Wide layout, dark theme, heating hot water](docs/card-wide-dark.png)
 

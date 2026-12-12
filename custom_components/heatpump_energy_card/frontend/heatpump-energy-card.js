@@ -165,68 +165,87 @@ const STYLE = `
   .row .val { font-weight: 500; text-align: right; white-space: nowrap; flex: 1 1 auto; min-width: 0;
               overflow: hidden; text-overflow: ellipsis; }
   .row .bad { color: ${COLORS.bad}; }
+  .row[data-entity] { cursor: pointer; border-radius: 3px; }
+  .row[data-entity]:hover { background: color-mix(in srgb, var(--primary-text-color) 6%, transparent); }
+  .row[data-entity]:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+  .flow [data-entity] { cursor: pointer; }
+  .flow [data-entity]:hover { filter: brightness(1.15); }
+  .flow [data-entity]:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
   .missing { padding: calc(8px * var(--k)); color: var(--secondary-text-color); }
   .missing[hidden] { display: none; }
 `;
 
-// Detail tiles. A row is [label key, fn(card) -> text | {text, bad} | null]; null hides the row,
-// and a tile with no visible rows is hidden.
+// Detail tiles. A row is [label key, fn(card) -> text | {text, bad} | null, history keys]; null
+// hides the row, and a tile with no visible rows is hidden. Clicking a row opens the more-info
+// dialog (history) of the first of its keys that has an entity; computed rows have no keys.
 const TILES = [
   {
     // heat pump figures, status and curves in one tile, in the heat pump's colour from the diagram
     title: "t_state", icon: "mdi:list-status", color: COLORS.neutral,
     rows: [
-      ["el_power", (c) => c.pfmt("power")],
-      ["th_power", (c) => c.pfmt("thermal_power")],
+      ["el_power", (c) => c.pfmt("power"), ["power"]],
+      ["th_power", (c) => c.pfmt("thermal_power"), ["thermal_power"]],
       ["from_air", (c) => (c.airPower() === null ? null : power(c.airPower()))],
-      ["cop", (c) => c.fmt("cop", 2)],
-      ["energy", (c) => c.fmt("energy", 0, " kWh")],
-      ["th_energy", (c) => c.fmt("thermal_energy", 0, " kWh")],
-      ["power_sw", (c) => c.onoff("power_switch", "on", "is_off")],
-      ["compressor", (c) => join([c.onoff("compressor_running", "running", "stopped"), c.fmt("compressor_frequency", 0, " Hz")])],
-      ["fan", (c) => c.fmt("fan_frequency", 0, " Hz")],
-      ["defrost_row", (c) => c.onoff("defrost", "on", "is_off")],
-      ["eev", (c) => (c.num("eev") === null ? null : `${fix(c.num("eev"), 0)} ${c.t("steps")}`)],
-      ["func", (c) => c.text("function")],
-      ["mode", (c) => c.text("mode")],
-      ["curve_heat", (c) => c.text("heating_curve")],
-      ["curve_dhw", (c) => c.text("dhw_curve")],
+      ["cop", (c) => c.fmt("cop", 2), ["cop"]],
+      ["energy", (c) => c.fmt("energy", 0, " kWh"), ["energy"]],
+      ["th_energy", (c) => c.fmt("thermal_energy", 0, " kWh"), ["thermal_energy"]],
+      ["power_sw", (c) => c.onoff("power_switch", "on", "is_off"), ["power_switch"]],
+      ["compressor", (c) => join([c.onoff("compressor_running", "running", "stopped"), c.fmt("compressor_frequency", 0, " Hz")]), ["compressor_frequency", "compressor_running"]],
+      ["fan", (c) => c.fmt("fan_frequency", 0, " Hz"), ["fan_frequency"]],
+      ["defrost_row", (c) => c.onoff("defrost", "on", "is_off"), ["defrost"]],
+      ["eev", (c) => (c.num("eev") === null ? null : `${fix(c.num("eev"), 0)} ${c.t("steps")}`), ["eev"]],
+      ["func", (c) => c.text("function"), ["function"]],
+      ["mode", (c) => c.text("mode"), ["mode"]],
+      ["curve_heat", (c) => c.text("heating_curve"), ["heating_curve"]],
+      ["curve_dhw", (c) => c.text("dhw_curve"), ["dhw_curve"]],
     ],
   },
   {
     title: "t_refr", icon: "mdi:snowflake-thermometer", color: COLORS.air,
     rows: [
-      ["discharge", (c) => c.fmt("discharge_temp", 0, " °C")],
-      ["condensing", (c) => c.fmt("condensing_temp", 0, " °C")],
-      ["evaporating", (c) => c.fmt("evaporating_temp", 0, " °C")],
-      ["suction", (c) => c.fmt("suction_temp", 0, " °C")],
-      ["coil", (c) => c.fmt("coil_temp", 0, " °C")],
-      ["plate", (c) => c.fmt("plate_temp", 0, " °C")],
-      ["ambient", (c) => c.fmt("ambient_temp", 1, " °C")],
+      ["discharge", (c) => c.fmt("discharge_temp", 0, " °C"), ["discharge_temp"]],
+      ["condensing", (c) => c.fmt("condensing_temp", 0, " °C"), ["condensing_temp"]],
+      ["evaporating", (c) => c.fmt("evaporating_temp", 0, " °C"), ["evaporating_temp"]],
+      ["suction", (c) => c.fmt("suction_temp", 0, " °C"), ["suction_temp"]],
+      ["coil", (c) => c.fmt("coil_temp", 0, " °C"), ["coil_temp"]],
+      ["plate", (c) => c.fmt("plate_temp", 0, " °C"), ["plate_temp"]],
+      ["ambient", (c) => c.fmt("ambient_temp", 1, " °C"), ["ambient_temp"]],
     ],
   },
   {
     title: "t_water", icon: "mdi:water-thermometer", color: COLORS.return,
     rows: [
-      ["outlet", (c) => c.fmt("outlet_temp", 1, " °C")],
-      ["inlet", (c) => c.fmt("inlet_temp", 1, " °C")],
+      ["outlet", (c) => c.fmt("outlet_temp", 1, " °C"), ["outlet_temp"]],
+      ["inlet", (c) => c.fmt("inlet_temp", 1, " °C"), ["inlet_temp"]],
       ["delta", (c) => (c.num("outlet_temp") === null || c.num("inlet_temp") === null ? null : `${fix(c.num("outlet_temp") - c.num("inlet_temp"), 1)} K`)],
-      ["flow", (c) => c.fmt("flow_rate", 1, " L/min")],
-      ["flow_ok", (c) => c.onoff("flow_ok", "yes_ok", "fault", true)],
-      ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat")],
+      ["flow", (c) => c.fmt("flow_rate", 1, " L/min"), ["flow_rate"]],
+      ["flow_ok", (c) => c.onoff("flow_ok", "yes_ok", "fault", true), ["flow_ok"]],
+      ["valve", (c) => c.onoff("dhw_valve", "valve_dhw", "valve_heat"), ["dhw_valve"]],
     ],
   },
   {
     title: "t_tanks", icon: "mdi:water-boiler", color: COLORS.heat, // same orange as the tank rings
     rows: [
-      [(c) => c.tankName("buffer"), (c) => c.tankRow("buffer")],
-      ["target_heat", (c) => c.fmt("heating_target", 0, " °C")],
-      [(c) => c.tankName("dhw"), (c) => c.tankRow("dhw")],
-      ["target_dhw", (c) => c.fmt("dhw_target", 0, " °C")],
+      [(c) => c.tankName("buffer"), (c) => c.tankRow("buffer"), ["buffer_temp"]],
+      ["target_heat", (c) => c.fmt("heating_target", 0, " °C"), ["heating_target"]],
+      [(c) => c.tankName("dhw"), (c) => c.tankRow("dhw"), ["dhw_temp"]],
+      ["target_dhw", (c) => c.fmt("dhw_target", 0, " °C"), ["dhw_target"]],
     ],
   },
 ];
 
+
+// Diagram items that open the history of an entity when clicked: [element, history keys].
+// "Air" shows the heat taken from the air, which is computed; it opens the outdoor temperature.
+const GRAPH = [
+  [(el) => el.node.elec, ["power"]], [(el) => el.f["elec.cap"], ["power"]],
+  [(el) => el.node.air, ["ambient_temp"]], [(el) => el.f["air.cap"], ["ambient_temp"]],
+  [(el) => el.node.hp, ["thermal_power", "power", "compressor_running"]],
+  [(el) => el.node.buffer, ["buffer_temp"]], [(el) => el.f["buffer.cap"], ["buffer_temp"]],
+  [(el) => el.node.dhw, ["dhw_temp"]], [(el) => el.f["dhw.cap"], ["dhw_temp"]],
+  [(el) => el.valve, ["dhw_valve"]],
+  [(el) => el.f["tag.out"], ["outlet_temp"]], [(el) => el.f["tag.in"], ["inlet_temp"]], [(el) => el.f["tag.flow"], ["flow_rate"]],
+];
 
 // `min_width` / `max_width` card options: a number of pixels or any CSS length (e.g. "60%").
 function applyWidths(card, min, max) {
@@ -383,7 +402,11 @@ class HeatPumpEnergyCard extends HTMLElement {
 
   // ---- rendering --------------------------------------------------------
   _build() {
-    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    if (!this.shadowRoot) {
+      this.attachShadow({ mode: "open" });
+      this.shadowRoot.addEventListener("click", (ev) => this._openHistory(ev));
+      this.shadowRoot.addEventListener("keydown", (ev) => this._openHistory(ev));
+    }
     const cfg = this._config || {};
     const node = (cls, extra, x, y, icon, color) =>
       `<div class="node ${cls} ${extra}" data-node="${cls}" style="left:${x}%;top:${y}%;--c:${color}">
@@ -561,6 +584,28 @@ class HeatPumpEnergyCard extends HTMLElement {
     n.title = target ? `${this.t("target")}: ${target}` : "";
   }
 
+  // make a detail row or diagram item open the history of its entity (the first key with an entity that has a state)
+  _link(row, keys) {
+    const id = (keys || []).map((k) => this._ids[k]).find((e) => typeof e === "string" && this._hass.states[e]) || "";
+    if ((row.dataset.entity || "") === id) return;
+    if (id) {
+      row.dataset.entity = id;
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+    } else {
+      delete row.dataset.entity;
+      row.removeAttribute("tabindex");
+      row.removeAttribute("role");
+    }
+  }
+
+  _openHistory(ev) {
+    const row = ev.target.closest && ev.target.closest("[data-entity]");
+    if (!row || (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ")) return;
+    ev.preventDefault();
+    this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: row.dataset.entity }, bubbles: true, composed: true }));
+  }
+
   _update() {
     if (!this._hass || !this._config) return;
     const cfg = this._config;
@@ -632,6 +677,8 @@ class HeatPumpEnergyCard extends HTMLElement {
     this._set(el.f["tag.flow"], flow === null ? "" : `${fix(flow, flow < 10 ? 1 : 0)} L/min`);
     el.f["tag.flow"].title = this.t("flow");
 
+    for (const [pick, keys] of GRAPH) this._link(pick(el), keys);
+
     // flows
     this._line("elec", elW, elW !== null && elW >= IDLE_W);
     this._line("air", airW, running && airW !== null && airW >= IDLE_W);
@@ -667,6 +714,7 @@ class HeatPumpEnergyCard extends HTMLElement {
           if (hide) return;
           shown++;
           if (typeof r[0] === "function") this._set(row.firstElementChild, r[0](this));
+          this._link(row, r[2]);
           const val = row.lastElementChild;
           const txt = typeof res === "object" ? res.text : res;
           this._set(val, txt);
